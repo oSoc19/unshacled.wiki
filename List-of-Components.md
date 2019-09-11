@@ -1,4 +1,3 @@
-# List of Components
 - [App](https://github.com/oSoc19/unshacled/wiki/Main-Components)
 - [NavBar](https://github.com/oSoc19/unshacled/wiki/Main-Components)
 - [DataTextView](https://github.com/oSoc19/unshacled/wiki/Main-Components)
