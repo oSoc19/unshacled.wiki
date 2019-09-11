@@ -1,4 +1,4 @@
-# Components
+# List of Components
 - App
 - NavBar
 - DataTextView
