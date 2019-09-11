@@ -1,0 +1,20 @@
+# Components
+- App
+- NavBar
+- DataTextView
+- Editor
+  - Shapes
+    - Shape
+    - Constraint
+    - Relationship
+  - Modals
+    - ClearModal
+    - EditShapeModal
+    - ExportModal
+    - NamespaceModal
+    - PathModal
+    - PredicateModal
+    - ValidationReportModal
+  - FormElements
+    - NamespaceTable
+    - PredicateTable
