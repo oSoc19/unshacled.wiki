@@ -2,17 +2,16 @@
 - [NavBar](https://github.com/oSoc19/unshacled/wiki/Main-Components)
 - [DataTextView](https://github.com/oSoc19/unshacled/wiki/Main-Components)
 - [Editor](https://github.com/oSoc19/unshacled/wiki/Editor)
-  - Shape
-  - Constraint
-  - Relationship
-- Modals
-  - ClearModal
-  - EditShapeModal
-  - ExportModal
-  - NamespaceModal
-    - NamespaceTable
-  - PathModal
-  - PredicateModal
-    - PredicateTable
-  - ValidationReportModal
-
+  - [Shape](https://github.com/oSoc19/unshacled/wiki/Editor#Shape)
+  - [Constraint](https://github.com/oSoc19/unshacled/wiki/Editor#Constraint)
+  - [Relationship](https://github.com/oSoc19/unshacled/wiki/Editor#Relationship)
+- [Modals](https://github.com/oSoc19/unshacled/wiki/Modals)
+  - [ClearModal](https://github.com/oSoc19/unshacled/wiki/Modals#ClearModal)
+  - [EditShapeModal](https://github.com/oSoc19/unshacled/wiki/Modals#EditShapeModal)
+  - [ExportModal](https://github.com/oSoc19/unshacled/wiki/Modals#ExportModal)
+  - [NamespaceModal](https://github.com/oSoc19/unshacled/wiki/Modals#NamespaceModal))
+    - [NamespaceTable](https://github.com/oSoc19/unshacled/wiki/Modals#NamespaceTable)
+  - [PathModal](https://github.com/oSoc19/unshacled/wiki/Modals#PathModal)
+  - [PredicateModal](https://github.com/oSoc19/unshacled/wiki/Modals#PredicateModal)
+    - [PredicateTable](https://github.com/oSoc19/unshacled/wiki/Modals#PredicateTable)
+  - [ValidationReportModal](https://github.com/oSoc19/unshacled/wiki/Modals#ValidationReportModal)

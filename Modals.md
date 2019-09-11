@@ -8,3 +8,21 @@
 - [PredicateModal](#PredicateModal)
   - [PredicateTable](#PredicateTable)
 - [ValidationReportModal](#ValidationReportModal)
+
+# ClearModal
+
+# EditShapeModal
+
+# ExportModal
+
+# NamespaceModal
+
+## NamespaceTable
+
+# PathModal
+
+# PredicateModal
+
+## PredicateTable
+
+# ValidationReportModal
