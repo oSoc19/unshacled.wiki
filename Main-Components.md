@@ -22,9 +22,11 @@ Contains the UI elements that start the following processes in the store:
 * Clear the canvas
 
 This component calls the corresponding actions in the store to accomplish these actions and show the needed [modals](https://github.com/oSoc19/unshacled/wiki/Modals).
+* Validating data is only possible when a data file is loaded. After uploading a data file, the filename will show next to the `Validate`-button.
 
 # DataTextView
 This component mainly consists of a big text area to view and edit the loaded data file in JSON format.
+* It is currently not possible to edit/create data without uploading a data file first.
 
 Whenever the data is edited, the user has a choice between two actions, portrayed by two buttons:
 * Reset (red). This will cancel any changes done to the data and revert it back to the last updated state. The button will be disabled when there are no changes in the text.
