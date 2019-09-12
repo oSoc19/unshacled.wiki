@@ -1,10 +1,3 @@
-# Contents
-1. [General](#General)
-2. [Internal Model](#Internal-Model)
-
-# General
-[Vue.js](https://vuejs.org/) is used to wire the application. It comes with libraries that allow state management and drawing on a canvas. The [VueX](https://vuex.vuejs.org/) state management library is used to maintain a model and keeps components loosely coupled. Data is kept in the store and can only be modified using [mutations](https://vuex.vuejs.org/guide/mutations.html) and [actions](https://vuex.vuejs.org/guide/actions.html). [Konva.js](https://konvajs.org/) is used to easily draw on the canvas via the [Vue Konva](https://github.com/konvajs/vue-konva) library.
-
 # Internal Model
 The internal model used is based on SHACL in JSON-LD format. An example:
 ```json
@@ -52,26 +45,6 @@ Replacing specific terminology with our own is the responsibility of the `transl
 
 
 Translate between internal uris and SHACL uris. `TranslatorManager` is responsible for choosing the correct translator e.g. `ShaclTranslator` translates from and to SHACL.
-
-## Project structure
-
-### `main`
-Wires libraries and configuration.
-
-### `store`
-Contains application logic such as the the state which maintains the internal model and methods to access or modify the model.
-
-#### State
-Globally shared data accessible by components in the application. This data can be modified through mutations and accessed via getters (see below).
-
-#### Mutations
-Mutations are responsible for changing the global state. They should only be called by actions and not used directly in components.
-
-#### Actions
-Methods that expose changes to the global state. Components that wish to change the state should rely on actions which in turn call mutations.
-
-#### Getters
-Expose objects in the state.
 
 ### Translation
 Responsible for translating URIs from SHACL or ShEx to URIs used in the model. Translation from and to SHACL uses the `shaclTranslator` which in turn relies on the `shaclDictionary`. The `translatorManager` is responsible for assigning a translation job to the correct translator.
