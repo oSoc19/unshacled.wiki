@@ -9,7 +9,7 @@
   - [ClearModal](https://github.com/oSoc19/unshacled/wiki/Modals#ClearModal)
   - [EditShapeModal](https://github.com/oSoc19/unshacled/wiki/Modals#EditShapeModal)
   - [ExportModal](https://github.com/oSoc19/unshacled/wiki/Modals#ExportModal)
-  - [NamespaceModal](https://github.com/oSoc19/unshacled/wiki/Modals#NamespaceModal))
+  - [NamespaceModal](https://github.com/oSoc19/unshacled/wiki/Modals#NamespaceModal)
     - [NamespaceTable](https://github.com/oSoc19/unshacled/wiki/Modals#NamespaceTable)
   - [PathModal](https://github.com/oSoc19/unshacled/wiki/Modals#PathModal)
   - [PredicateModal](https://github.com/oSoc19/unshacled/wiki/Modals#PredicateModal)
