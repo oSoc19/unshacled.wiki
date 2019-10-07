@@ -1,6 +1,7 @@
 # Contents
 - [General](#General)
 - [Store](#Store)
+  - [UndoRedoMixin](#UndoRedoMixin)
 - [ShapeModule](#ShapeModule)
   - [ConstraintModule](#ConstraintModule)
     - [PredicateModalModule](#PredicateModalModule)
@@ -29,6 +30,9 @@ Each [module](https://vuex.vuejs.org/guide/modules.html) can contain its own sta
 - [DataModule](#DataModule)
 - [ConfigModule](#ConfigModule)
 
+#### Mixins
+- [UndoRedoMixin](#UndoRedoMixin)
+
 #### State
 - `editor`: Reference to the editor.
 - `showClearModal`: Indicates if the clear modal is shown.
@@ -40,6 +44,9 @@ Each [module](https://vuex.vuejs.org/guide/modules.html) can contain its own sta
 - `exportType`: The type of the file we want to export.
 
 #### Mutations
+- `saveOperation`: Empty (event-like) mutation to save the state to use in the [UndoRedoMixin](#UndoRedoMixin).
+- `undo`: Empty (event-like) mutation that is called whenever an undo is executed.
+Exists to keep the shape and relationship arrow locations updated while undoing/redoing operations.
 - `setEditor`: Save a reference to the editor.
 - `toggleClearModal`, `togglePathModal`, `toggleExportModal`: Toggles for the visibility of the clear, path and export modals.
 
@@ -50,6 +57,50 @@ Each [module](https://vuex.vuejs.org/guide/modules.html) can contain its own sta
 - `internalModelToJson`, `internalModelToTurtle`: Returns the internal modal in SHACL, both JSON and Turtle format.
 - `predicates`: Get the possible predicates for the given value type.
 - `objects`: Get the possible object for the currently set predicate.
+
+<!--- ====================================================================== -->
+
+## UndoRedoMixin
+This mixin contains the logic to handle undo/redo functionality.
+It listens to the store's mutations and reacts to `saveOperation`-mutations.
+
+An `operation`, like we call it in this project, is different from a `mutation` or an `action`.
+The latter ones are VueX specific terms and are used to specify changes in the store state.
+An `operation`, however, is an action the user has explicitly executed,
+for example "add a new constraint to this shape" or "delete this shape from the model".
+One user operation can consist of multiple `actions` and/or `mutations`,
+which is why simply subscribing to every `mutation` and `action` is not a feasible way to undo/redo user oparations.
+The `saveOperation`-mutation is explicitly committed after every complete user operation,
+and only when the whole operation is fully executed.
+
+Whenever a `saveOperation` is committed, this mixin will create a deep copy of the current state and add it to the list of executed operations, `done`.
+The 100 most recent user operations are saved in this list.
+If a new operation is executed, the list with undone operations, `undone`, is emptied.
+
+Every operation object consists of the store `state` whenever `saveOperation` was committed,
+along with the last `action` that has been dispatched before committing `saveOperation`, containing the action `type` and `payload`.
+The first is used to replace the current state while iterating through done/undone operation.
+The latter was part of a previous implementation and is not used anymore, but kept for debugging purposes.
+
+Different implementations have been tried before settling for this one to implement the undo/redo functionality.
+Other implementations caused problems with the model's blank node's ID's among other factors.
+We opted for this mutation listener instead of event listeners because it was easier to implement regarding Vue Components and the VueX store.
+
+#### Data
+- `done`: List of operations that have been executed.
+- `undone`: List of operations that have been undone.
+- `newOperation`: Boolean that indicates if the next operation is a new one.
+
+#### Methods
+- `canUndo`: Indicates if there are any operations that can be undone.
+- `canRedo`: Indicates if there are any operations that can be redone.
+- `undo`: Undo the most recent operation, if possible.
+The most recent executed operation will be removed from the `done` list and pushed onto the `undone` list.
+If possible, the latest state will be used as the new current state. Otherwise, an empty state will be used.
+Triggers the `undo` mutation in the store to keep the shape and relationship arrow locations updated.
+- `redo`: Redo the last operation that has been undone, if possible.
+The most recent undone operation will be removed from the `undone` list and pushed onto the `done` list.
+Replace the current state by the state of this operation.
 
 <!--- ====================================================================== -->
 
